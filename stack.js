@@ -8,7 +8,7 @@ class Stack {
     // Add element to top of stack
     push(element) {
         this.items[this.count] = element
-        let push_res=`${element}`; //console.log(`added to ${this.count}`);
+        let push_res =`${element}`; //console.log(`added to ${this.count}`);
         this.count += 1;
         let count=this.count -1;
         //return [push_res,count];
@@ -34,7 +34,8 @@ class Stack {
 
     // Check if stack is empty
     isEmpty() {
-        console.log(this.count == 0 ? 'Stack is empty' : 'Stack is NOT empty')
+        console.log(this.count == 0 ? 
+            'Stack is empty' : 'Stack is NOT empty')
         return this.count == 0
     }
 
@@ -48,11 +49,11 @@ class Stack {
     print() {
         let str = ''
         for(let i = 0; i < this.count; i++) {
-            str += this.items[i] + ' '
+            str += this.items[i] + ' ';
         }
         return str
     }
-
+    
     // Clear stack
     clear() {
         this.items = []
@@ -61,8 +62,7 @@ class Stack {
         return this.items
     }
 }
-
-const stack = new Stack()
+const stack = new Stack();
 
 $(document).ready(function(){
     $("#btn_push").on("click", function(){
@@ -85,9 +85,4 @@ $(document).ready(function(){
         stack.clear();
         $("#stack,#popped").empty();
     });
-    
-    // $("#stack").prepend(`<div class="row bg-primary push">${stack.push(100)[0]}</div>`);
-    // $("#stack").prepend(`<div class="row bg-success push">${stack.push(200)[0]}</div>`);
-    // $("#stack").prepend(`<div class="row bg-primary push">${stack.push(300)[0]}</div>`);
-    // $("#stack").prepend(`<div class="row bg-success push">${stack.push(400)[0]}</div>`);
 });
